@@ -1,4 +1,4 @@
-# Time Complexity: O(n)
+# Time Complexity: O(n logn)
 # Space Complexity: O(1)
 # Approach: Binary Search
 class Solution:
