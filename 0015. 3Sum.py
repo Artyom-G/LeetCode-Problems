@@ -1,4 +1,37 @@
 # Time Complexity: O(n^2)
+# Space Complexity: O(n)
+# Approach: Two Pointer
+class Solution:
+    def threeSum(self, nums: list[int]) -> list[list[int]]:
+        nums.sort()
+        res = []
+        n = len(nums)
+
+        for i in range(n-2):
+            if i-1 >= 0 and nums[i-1] == nums[i]:
+                continue
+            num = nums[i]
+            l, r = i+1, n-1
+
+            while l < r:
+                if r+1 < n and nums[r+1] == nums[r]:
+                    r-=1
+                    continue
+                if l-1 >= i+1 and nums[l-1] == nums[l]:
+                    l+=1
+                    continue
+                s = nums[l] + nums[r] + num
+                if s < 0:
+                    l+=1
+                elif s > 0:
+                    r-=1
+                else:
+                    res.append([num, nums[l], nums[r]])
+                    l+=1
+        return res
+
+
+# Time Complexity: O(n^2)
 # Space Complexity: O(n) but could even be O(1) if different sort is used
 # Approach: 2 Pointer, Two-Sum
 class Solution:
