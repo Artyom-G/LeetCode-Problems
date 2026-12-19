@@ -20,8 +20,10 @@ class Solution:
         return res
 
 
-#Approach: Sliding Window
-#Time Complexity O(n) Space Complexity O(1)
+# Time Complexity O(n^2) 
+# Space Complexity O(n)
+# Approach: Sliding Window
+# Note: lol all the solutions below are from first year and really awful
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
         iLeft = 0
