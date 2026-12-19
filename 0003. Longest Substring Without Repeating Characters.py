@@ -1,3 +1,25 @@
+# Time Complexity: O(n)
+# Space Complexity: O(1)
+# Approach: Sliding Window
+class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        n = len(s)
+        if n == 0: return 0
+        l, r = 0, 0
+        res = 0
+        chars = set()
+        while r <= n-1:
+            if s[r] in chars:
+                while s[r] in chars:
+                    chars.remove(s[l])
+                    l+=1
+            else:
+                chars.add(s[r])
+                res = max(res, r-l+1)
+                r+=1
+        return res
+
+
 #Approach: Sliding Window
 #Time Complexity O(n) Space Complexity O(1)
 class Solution:
@@ -15,7 +37,6 @@ class Solution:
         return maxLength
 
 
-"""
 #Approach: Sliding Window
 #Time Complexity O(n^2) Space Complexity O(n^2)
 class Solution:
@@ -30,10 +51,8 @@ class Solution:
                         return maxWindow
                     D[substring] = 0
             maxWindow -= 1
-"""
 
 
-"""
 #Time Complexity O(n^3) Space Complexity O(n^3)
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
@@ -58,4 +77,3 @@ class Solution:
 
         substtring(s)
         return M
-"""
