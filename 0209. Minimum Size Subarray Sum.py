@@ -1,6 +1,31 @@
-#Time Complexity: O(n)
-#Space Complexity: O(1)
-#Approach: Sliding Window
+# Time Complexity: O(n)
+# Space Complexity: O(1)
+# Approach: Sliding Window
+class Solution:
+    def minSubArrayLen(self, target: int, nums: List[int]) -> int:
+        if sum(nums) < target: return 0
+        l, r = 0, 0
+        n = len(nums)
+        res = n
+        L = 1
+        S = nums[0]
+        while l <= n-1:
+            if S >= target:
+                res = min(res, L)
+                S -= nums[l]
+                l += 1
+                L -= 1
+            elif r <= n-2:
+                r += 1
+                S += nums[r]
+                L += 1
+            else: return res
+        return res
+
+
+# Time Complexity: O(n)
+# Space Complexity: O(1)
+# Approach: Sliding Window
 class Solution:
     def minSubArrayLen(self, target: int, nums: List[int]) -> int:
         m = len(nums)+1
