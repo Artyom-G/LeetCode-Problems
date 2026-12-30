@@ -80,3 +80,30 @@ class Solution:
             else:
                 break
         return parent
+
+
+
+# Time Complexity: O(n)
+# Space Complexity: O(log n)
+# Approach: Binary Tree, Recursion, DFS
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, x):
+#         self.val = x
+#         self.left = None
+#         self.right = None
+class Solution:
+    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':
+        answer = None
+        def dfs(root): # Returns [hasP, hasQ]
+            nonlocal answer
+            if root is None: return [False, False]
+            leftP, leftQ = dfs(root.left)
+            rightP, rightQ = dfs(root.right)
+            hasP, hasQ = leftP or rightP or root == p, leftQ or rightQ or root == q
+            if answer is None and hasP and hasQ:
+                answer = root
+            return [hasP, hasQ]
+        dfs(root)
+        return answer
+        
