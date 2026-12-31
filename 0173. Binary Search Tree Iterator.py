@@ -39,6 +39,43 @@ class BSTIterator:
 # param_2 = obj.hasNext()
 
 
+# Time Complexity: O(h) constructor, next() is O(1) amortized, hasNext() is O(1)
+# Space Complexity: O(h)
+# Approach: Binary Tree, DFS, Recursion
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class BSTIterator:
+
+    def __init__(self, root: Optional[TreeNode]):
+        self.stack = [] # the nodes where we need to check right subtree
+        self.pushLeft(root)
+
+    def pushLeft(self, root):
+        node = root
+        while(node is not None):
+            self.stack.append(node)
+            node = node.left
+            
+    def next(self) -> int:
+        self.node = self.stack.pop()
+        if self.node.right:
+            self.pushLeft(self.node.right)
+        return self.node.val
+
+    def hasNext(self) -> bool:
+        return len(self.stack) != 0
+
+
+# Your BSTIterator object will be instantiated and called as such:
+# obj = BSTIterator(root)
+# param_1 = obj.next()
+# param_2 = obj.hasNext()
+
+
 
 # Time Complexity: O(h) worst on next() but O(1) average, other ops are O(1)
 # Space Complexity: O(h)
